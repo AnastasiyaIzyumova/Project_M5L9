@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: author
+      changes:
+        - createTable:
+            tableName: persons
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: age
+                  type: integer
+              - column:
+                  name: ip_address
+                  type: varchar(255)
+  - changeSet:
+      id: 2
+      author: author
+      changes:
+        - insert:
+            tableName: persons
+            columns:
+              - column:
+                  name: id
+                  value: 1
+              - column:
+                  name: age
+                  value: 30
+              - column:
+                  name: ip_address
+                  value: '192.168.1.1'
